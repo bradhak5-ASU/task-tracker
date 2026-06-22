@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException
+from models import TaskCreate
 app = FastAPI()
 
 tasks = [
@@ -25,3 +26,11 @@ def get_task(task_id: int):
         status_code=404,
         detail=f"Task with id {task_id} was not found"
     )
+
+@app.post("/tasks")
+def add_task(task: TaskCreate):
+    task_id = tasks[-1]["id"] + 1
+    task_status = False
+    new_task = {"id":task_id, "title":task.title, "completed":task_status}
+    tasks.append(new_task)
+    return new_task
