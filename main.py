@@ -1,5 +1,5 @@
 from fastapi import FastAPI, HTTPException
-from models import TaskCreate
+from schemas import TaskCreate
 app = FastAPI()
 
 tasks = [
